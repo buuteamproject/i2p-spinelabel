@@ -1,0 +1,698 @@
+
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <titletext-align: right>I2P Spine Label Generator | BUUteam</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="app">
+
+        <!-- =====================================
+             2. SIDEBAR : เมนูด้านข้าง
+        ====================================== -->
+        <aside class="sidebar">
+
+            <!-- โลโก้และชื่อเว็บไซต์ -->
+            <div class="brand">
+                <div class="brand-mark">I2P</div>
+
+                <div>
+                    <strong>INPRAEPRAEW</strong>
+                    <small>Spine Label</small>
+                </div>
+            </div>
+
+            <!-- เมนู Workspace -->
+            <div class="nav-label">WORKSP</div>
+
+            <nav class="nav">
+                <button class="active" data-page="create">
+                    <span class="ico">▤</span>
+                    สร้าง Label
+                </button>
+            </nav>
+
+            <!-- เมนู System -->
+            <div class="nav-label">SYSTEM</div>
+
+            <nav class="nav">
+                <button data-page="guide">
+                    <span class="ico">ⓘ</span>
+                    วิธีใช้งาน
+                </button>
+            </nav>
+
+            <!-- ข้อมูลด้านล่าง Sidebar -->
+            <div class="sidebar-foot">
+                SPINE LABEL GENERATOR<br>
+                Manual entry workspace<br>
+
+                <span style="color:#d6c3a6">
+                    Version 1.0 · Local prototype
+                </span>
+            </div>
+
+        </aside>
+
+
+        <!-- =====================================
+             3. MAIN : พื้นที่เนื้อหาหลัก
+        ====================================== -->
+        <main class="main">
+
+            <!-- แถบด้านบน -->
+            <header class="topbar">
+
+                <div class="crumb">
+                    Library workspace /
+                    <b id="crumbName">สร้าง Label</b>
+                </div>
+
+               <div class="top-right"></div>
+            </header>
+
+
+            <!-- =====================================
+                 4. CONTENT : เนื้อหาแต่ละหน้า
+            ====================================== -->
+            <div class="content">
+
+
+                <!-- =================================
+                     PAGE 1 : สร้าง Label
+                ================================== -->
+                <section class="page active" id="page-create">
+
+                    <!-- หัวข้อหน้า -->
+                    <div class="page-head">
+
+                        <div>
+                            <div class="eyebrow">LABEL PRODUCTION</div>
+
+                            <h1>สร้าง Spine Label</h1>
+
+                            <p>
+                                กรอกข้อมูลหนังสือ เลือกรูปแบบ
+                                และตรวจสอบตัวอย่างก่อนพิมพ์
+                            </p>
+                        </div>
+
+                        <button class="btn" id="clearAll">
+                            ล้างรายการทั้งหมด
+                        </button>
+
+                    </div>
+
+
+                    <!-- พื้นที่กรอกข้อมูลและตัวอย่าง Label -->
+                    <div class="grid-main">
+
+
+                        <!-- แบบฟอร์มกรอกข้อมูล -->
+                        <div class="card">
+
+                            <div class="card-head">
+
+                                <div>
+                                    <h2>ข้อมูลสำหรับสร้าง Label</h2>
+                                    <p>
+                                        กรุณากรอกข้อมูลให้ครบถ้วน
+                                        ก่อนเพิ่มรายการ
+                                    </p>
+                                </div>
+
+                                <span class="pill">MANUAL MODE</span>
+
+                            </div>
+
+
+                            <div class="card-body">
+
+                                <!-- ส่วนที่ 1 : รูปแบบและตำแหน่ง -->
+                                <div class="section-tag">
+                                    01 — รูปแบบและตำแหน่งจัดเก็บ
+                                </div>
+
+                                <div class="form-grid">
+
+                                    <div class="field" style="grid-column: 1 / -1;">
+                                        <label for="template">Template</label>
+
+                                        <select id="template">
+                                            <option value="">เลือก Template</option>
+                                        </select>
+                                    </div>
+
+
+                                    <div class="field full">
+                                        <label for="barcode">
+                                            Barcode 
+                                        </label>
+
+                                        <input
+                                            id="barcode"
+                                            placeholder="เช่น 000010010423"
+                                            inputmode="numeric"
+                                        >
+                                    </div>
+
+                                </div>
+
+
+                                <!-- ส่วนที่ 2 : รายละเอียดเลขเรียก -->
+                                <div class="section-tag" style="margin-top:23px">
+                                    02 — รายละเอียดเลขเรียก
+                                </div>
+
+                                <div class="form-grid">
+
+                                <div class="field">
+                                    <label for="topLetter">ตัวอักษรแถบบน</label>
+                                    <input
+                                    type="text"
+                                    id="topLetter"
+                                    maxlength="4"
+                                    >
+                                </div>
+
+                                <div class="field">
+                                    <label for="bottomLetter">ตัวอักษรแถบล่าง</label>
+                                    <input
+                                    type="text"
+                                    id="bottomLetter"
+                                    maxlength="4"
+                                    >
+                                </div>
+
+                                </div>
+
+                                <!-- Call Number -->
+                                <div class="form-grid call-number-grid">
+                                    <div class="field full">
+                                        <label for="callNumber">
+                                            Call Number
+                                        </label>
+
+                                        <textarea
+                                            id="callNumber"
+                                            placeholder="เช่น 589.9 
+       จ69
+       2569"
+                                        ></textarea>
+
+                                        <span class="hint">
+                                            * ระบบจะแสดงการขึ้นบรรทัดตามที่กรอก
+                                            ใช้ Enter เพื่อกำหนดบรรทัดเองได้
+                                        </span>
+                                    </div>
+                                </div>
+
+                                <!-- Other และ Copy No. -->
+                                <div class="form-grid other-copy-grid">
+
+                                    <div class="field">
+                                        <label for="other">
+                                            Other (ฉบับที่ / รายละเอียด)
+                                        </label>
+
+                                        <input
+                                            type="text"
+                                            id="other"
+                                            placeholder="เช่น ฉ.3 หรือ ว.2 ล.2"
+                                        >
+                                    </div>
+
+
+                                    <div class="field">
+                                        <label for="copyNo">
+                                            Copy No. (หนังสือภาษาอังกฤษ)
+                                        </label>
+
+                                        <input
+                                            type="text"
+                                            id="copyNo"
+                                            placeholder="เช่น 2"
+                                        >
+                                    </div>
+
+                                </div>
+
+
+                                <!-- ปุ่มจัดการแบบฟอร์ม -->
+                                <div class="form-actions">
+
+                                    <button type="button" class="btn primary" id="addLabel">
+                                        ＋ เพิ่มรายการ
+                                    </button>
+
+                                    <button type="button" class="btn" id="resetForm">
+                                        ล้างแบบฟอร์ม
+                                    </button>
+
+                                </div>
+
+                            </div>
+                        </div>
+
+
+                        <!-- ตัวอย่าง Label แบบ Real-time -->
+                        <div class="card preview-card">
+
+                            <div class="card-head">
+
+                                <div>
+                                    <h2>ตัวอย่าง Label</h2>
+                                    <p>
+                                        Live preview · แสดงผลตามข้อมูลที่กรอก
+                                    </p>
+                                </div>
+
+                                <span class="pill" id="previewType">
+                                    REFERENCE
+                                </span>
+
+                            </div>
+
+
+                            <!-- พื้นที่แสดงตัวอย่าง -->
+                            <div class="preview-stage">
+                                <div id="previewLabel" class="label"></div>
+                            </div>
+
+
+                            <!-- ขนาด Label -->
+                            <div class="preview-meta">
+                                <span>ขนาดตัวอย่าง</span>
+                                <strong>5 × 4.8 cm.</strong>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- =================================
+                         รายการ Label ที่เตรียมพิมพ์
+                    ================================== -->
+                    <div class="card table-card">
+
+                        <div class="card-head">
+
+                            <div>
+                                <h2>รายการที่เตรียมพิมพ์</h2>
+                                <p>
+                                    รายการทั้งหมดจะถูกรวมในหน้าพิมพ์เดียวกัน
+                                </p>
+                            </div>
+
+
+                            <div style="display:flex;gap:8px;align-items:center">
+
+                                <span class="pill" id="countPill">
+                                    0 รายการ
+                                </span>
+
+                                <button type="button" class="btn primary small" id="printBtn">
+                                    พิมพ์ Label ↗
+                                </button>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- ตารางรายการ -->
+                        <div class="table-wrap">
+
+                            <table>
+
+                                <thead>
+                                    <tr>
+                                        <th>ลำดับ</th>
+                                        <th>BARCODE</th>
+                                        <th>CALL NUMBER</th>
+                                        <th>TEMPLATE</th>
+                                        <th>จัดการ</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody id="labelRows">
+
+                                    <tr>
+                                        <td colspan="6" class="empty">
+                                            ยังไม่มีรายการ
+                                            กรุณากรอกข้อมูลและกด “เพิ่มรายการ”
+                                        </td>
+                                    </tr>
+
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- พื้นที่สำหรับจัดหน้าเวลาพิมพ์ -->
+                    <div class="print-sheet" id="printSheet"></div>
+
+                </section>
+
+
+                <!-- =================================
+                     PAGE 2 : รูปแบบ Template
+                ================================== -->
+                <section class="page" id="page-templates">
+
+                    <div class="page-head">
+
+                        <div>
+                            <div class="eyebrow">CONFIGURATION</div>
+                            <h1>รูปแบบ Template</h1>
+                            <p>เลือกและจัดการประเภทป้ายสันหนังสือ</p>
+                        </div>
+
+                        <button class="btn primary" id="addTemplate">
+                            ＋ เพิ่ม Template
+                        </button>
+
+                    </div>
+
+
+                    <div class="notice" style="margin-top:20px">
+                        ข้อจำกัดของระบบ:
+                        ข้อมูล Label จะถูกบันทึกอัตโนมัติใน Local Storage
+                        ของเบราว์เซอร์ที่ใช้งาน เมื่อเปิดเว็บไซต์อีกครั้ง
+                        ระบบจะกู้คืนรายการที่บันทึกไว้ให้โดยอัตโนมัติ
+                        อย่างไรก็ตาม ข้อมูลจะไม่ถูกส่งไปยังฐานข้อมูลกลาง
+                        และอาจไม่สามารถกู้คืนได้หากล้างข้อมูลเว็บไซต์หรือเปลี่ยนเบราว์เซอร์
+                    </div>
+
+
+                    <!-- พื้นที่แสดง Template -->
+                    <div class="template-grid" id="templateGrid"></div>
+
+                </section>
+
+                <!-- =================================
+                     PAGE 3 : จัดการ Location
+                ================================== -->
+                <section class="page" id="page-locations">
+
+                    <div class="page-head">
+
+                        <div>
+                            <div class="eyebrow">COLLECTION SETTINGS</div>
+                            <h1>จัดการ Location</h1>
+                            <p>
+                                กำหนดสถานที่หรือประเภททรัพยากร
+                                ที่ใช้แสดงบนป้าย
+                            </p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="card">
+
+                        <div class="card-head">
+
+                            <div>
+                                <h2>รายการ Location</h2>
+                                <p>
+                                    เพิ่มชื่อ Location สำหรับเลือกในแบบฟอร์ม
+                                </p>
+                            </div>
+
+                        </div>
+
+
+                        <div class="card-body">
+
+                            <!-- ช่องเพิ่ม Location -->
+                            <div class="inline-add">
+
+                                <input
+                                    id="newLocation"
+                                    placeholder="เช่น 100 - KC - หนังสือทั่วไป (ภาษาไทย)"
+                                >
+
+                                <button class="btn primary" id="saveLocation">
+                                    เพิ่ม Location
+                                </button>
+
+                            </div>
+
+
+                            <!-- รายการ Location -->
+                            <div class="setting-list" id="locationList"></div>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+
+                <!-- =================================
+                     PAGE 4 : จัดการสี
+                ================================== -->
+                <section class="page" id="page-colors">
+
+                    <div class="page-head">
+
+                        <div>
+                            <div class="eyebrow">VISUAL IDENTITY</div>
+                            <h1>จัดการสี</h1>
+                            <p>
+                                กำหนดสีแถบหมวดหมู่ของ Label แต่ละระบบ
+                            </p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="card">
+
+                        <div class="card-head">
+
+                            <div>
+                                <h2>ชุดสีของ Template</h2>
+                                <p>
+                                    ปรับสีแถบด้านบนของป้ายตัวอย่าง
+                                </p>
+                            </div>
+
+                        </div>
+
+
+                        <div class="card-body">
+
+                            <!-- รายการตั้งค่าสี -->
+                            <div class="setting-list" id="colorList"></div>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+
+                <!-- =================================
+                     PAGE 5 : วิธีใช้งาน
+                ================================== -->
+                <section class="page" id="page-guide">
+
+                    <div class="page-head">
+
+                        <div>
+                            <div class="eyebrow">USER GUIDE</div>
+                            <h1>วิธีใช้งาน</h1>
+                            <p>
+                                ขั้นตอนการสร้างและจัดพิมพ์ Spine Label
+                            </p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="card">
+
+                        <div class="card-body" style="line-height:1.9">
+
+                            <!-- ขั้นตอนการทำงาน -->
+                            <h3 style="font-size:14px">
+                                ขั้นตอนการทำงาน
+                            </h3>
+
+                            <ol>
+                                <li>
+                                    ตรวจสอบ Barcode และเลขเรียกหนังสือ
+                                    จากระบบห้องสมุด เช่น Walai ก่อนกรอกข้อมูล
+                                </li>
+
+                                <li>
+                                    เลือก Template ให้ตรงกับประเภทหนังสือ:
+                                    Reference, General, Thesis, Big Book หรือ Research
+                                </li>
+
+                                <li>
+                                    เลือก Location และกรอก Barcode กับ Call Number
+                                </li>
+
+                                <li>
+                                    กรอก Copy No. สำหรับฉบับหนังสือภาษาอังกฤษ
+                                    หรือกรอก Other สำหรับฉบับภาษาไทย
+                                    ปีพิมพ์ และรายละเอียดเพิ่มเติม
+                                </li>
+
+                                <li>
+                                    ตรวจสอบตัวอย่าง Label แล้วกด “เพิ่มรายการ”
+                                </li>
+
+                                <li>
+                                    เมื่อเพิ่มครบแล้ว กด “พิมพ์ Label”
+                                    และตรวจสอบการตั้งค่ากระดาษก่อนสั่งพิมพ์
+                                </li>
+                            </ol>
+
+
+                            <!-- หลักการกรอกข้อมูล -->
+                            <h3 style="font-size:14px;margin-top:24px">
+                                หลักการกรอกข้อมูล
+                            </h3>
+
+                            <ul>
+                                <li>
+                                    <b>Call Number:</b>
+                                    สามารถขึ้นบรรทัดใหม่ด้วยการกด Enter
+                                    หรือจัดรูปแบบตามเลขเรียกที่ตรวจสอบแล้ว
+                                </li>
+
+                                <li>
+                                    <b>Copy No.:</b>
+                                    ใช้เลขอย่างเดียว เช่น 2 สำหรับหนังสือภาษาอังกฤษ
+                                </li>
+
+                                <li>
+                                    <b>Other:</b>
+                                    ใช้ระบุ เช่น ฉ.3 หรือ ฉ.2 ล.2
+                                    ตามข้อมูลจริงของหนังสือ
+                                </li>
+
+                                <li>
+                                    <b>Barcode:</b>
+                                    ต้องตรงกับเล่มหนังสือและควรตรวจสอบก่อนพิมพ์
+                                </li>
+                            </ul>
+
+
+                            <!-- ข้อจำกัดของระบบ -->
+                            <div class="notice" style="margin-top:20px">
+                                ข้อจำกัดของรุ่นต้นแบบ:
+                                ข้อมูลถูกเก็บใน Local Storage ของเบราว์เซอร์
+                                ที่ใช้งาน ไม่ได้เชื่อมต่อฐานข้อมูลกลางหรือระบบ Walai
+                                และยังไม่มีระบบบัญชีผู้ใช้/สิทธิ์ Admin
+                                สำหรับใช้งานหลายคน
+                            </div>
+
+
+                            <!-- ปุ่มสำรองและนำเข้าข้อมูล -->
+                            <button class="btn" id="exportData">
+                                ส่งออกข้อมูลสำรอง (JSON)
+                            </button>
+
+                            <button class="btn" id="importDataBtn">
+                                นำเข้าข้อมูลสำรอง
+                            </button>
+
+                            <input
+                                type="file"
+                                id="importFile"
+                                accept=".json"
+                                hidden
+                            >
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+            </div>
+            <!-- END CONTENT -->
+
+        </main>
+        <!-- END MAIN -->
+
+    </div>
+    <!-- END APP -->
+
+    <!-- พื้นที่สำหรับสร้างแผ่น Label เพื่อพิมพ์ -->
+    <div id="printSheet" class="print-sheet"></div>
+
+    <!-- =====================================
+         5. MODAL : หน้าต่างเพิ่มหรือแก้ไขข้อมูล
+    ====================================== -->
+    <div class="modal-backdrop" id="modal">
+
+        <div class="modal">
+
+            <div class="modal-head">
+
+                <h3 id="modalTitle">เพิ่ม Template</h3>
+
+                <button class="icon-btn" id="closeModal">
+                    ✕
+                </button>
+
+            </div>
+
+
+            <!-- เนื้อหาภายใน Modal -->
+            <div class="modal-body" id="modalBody"></div>
+
+
+            <!-- ปุ่มควบคุม Modal -->
+            <div class="modal-foot">
+
+                <button class="btn" id="cancelModal">
+                    ยกเลิก
+                </button>
+
+                <button class="btn primary" id="confirmModal">
+                    บันทึก
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =====================================
+         6. TOAST : แจ้งเตือนการทำงาน
+    ====================================== -->
+    <div class="toast" id="toast"></div>
+
+
+
+    <!-- =====================================
+         7. เชื่อมต่อไฟล์ JavaScript
+    ====================================== -->
+    <script src="script.js"></script>
+
+</body>
+</html>
